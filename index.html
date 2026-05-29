@@ -3,382 +3,375 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Mean and Median from Frequency Tables — Ganita Prakash Grade 8</title>
+<title>Frequency Table — Ch. 12</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#f5f4f0;--surface:#ffffff;--surface2:#f0ede8;
-  --border:#d8d4cc;--border-hi:#b8b2a8;
-  --text:#1a1814;--text2:#5a5650;--text3:#9a958e;
-  --accent:#c0392b;--blue:#2c7be5;--green:#1a7a4a;
-  --font:'DM Sans',-apple-system,sans-serif;
-  --mono:'DM Mono',ui-monospace,monospace;
+  --bg:#f4f2ec;--paper:#fff;--sand:#e8e4db;--ink:#1a1714;--rule:#ccc8be;
+  --blue:#1650a8;--green:#1a6e42;--red:#b83020;--amber:#c47a0a;
+  --display:'Bebas Neue',Impact,sans-serif;
+  --mono:'DM Mono',monospace;--body:'DM Sans',sans-serif;
 }
-body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.5}
-.page{max-width:840px;margin:0 auto;padding:32px 24px}
-.label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
-.title{font-size:22px;font-weight:700;margin-bottom:6px}
-.subtitle{font-size:14px;color:var(--text2);margin-bottom:24px;max-width:600px;line-height:1.55}
-.card{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px}
-.card-title{font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+html{background:var(--bg)}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:100vh;
+  -webkit-font-smoothing:antialiased;padding:0}
 
-/* Presets */
-.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.preset-btn{padding:6px 13px;font-size:12px;border:1.5px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text2);cursor:pointer;font-family:var(--font);transition:all .12s}
-.preset-btn:hover{border-color:var(--blue);color:var(--blue)}
+/* MASTHEAD */
+.masthead{border-bottom:3px solid var(--ink);padding:16px 24px 12px;
+  display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline}
+.m-tag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;opacity:.4;white-space:nowrap}
+.m-title{font-family:var(--display);font-size:clamp(24px,6vw,52px);line-height:.92;
+  text-align:center;letter-spacing:.02em}
+.m-right{font-family:var(--mono);font-size:10px;opacity:.4;text-align:right;white-space:nowrap}
+@media(max-width:480px){.masthead{grid-template-columns:1fr}.m-tag,.m-right{display:none}}
 
-/* Editable table */
-.freq-table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px}
-.freq-table th{text-align:left;padding:10px 14px;border-bottom:2px solid var(--border);font-weight:600;font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;background:var(--surface2)}
-.freq-table td{padding:8px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
-.freq-table tr:last-child td{border-bottom:none}
-.freq-table tr.highlight{background:#fff8f0}
-.freq-table tr.median-row td{background:#fff5f5}
-.freq-table input{width:80px;padding:6px 10px;border:1.5px solid var(--border);border-radius:7px;font-family:var(--mono);font-size:14px;background:var(--surface);color:var(--text);outline:none;text-align:center}
-.freq-table input:focus{border-color:var(--blue)}
-.freq-table td.computed{font-family:var(--mono);font-size:14px;color:var(--blue);font-weight:500}
-.freq-table td.cum{font-family:var(--mono);font-size:14px;color:var(--green)}
-.freq-table td.median-cell{background:#fff5f5;color:var(--accent);font-weight:600}
-.badge{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:600;margin-left:6px}
-.badge.median-badge{background:#fff0f0;color:var(--accent);border:1px solid #f0c0c0}
-.badge.total-badge{background:#f0f5ff;color:var(--blue);border:1px solid #c0d4f8}
+/* EXPLANATION STRIP */
+.explain-strip{padding:18px 24px;background:var(--ink);border-bottom:1px solid var(--rule)}
+.es-head{font-family:var(--display);font-size:22px;letter-spacing:.04em;color:#f0ece3;margin-bottom:8px}
+.es-body{font-family:var(--mono);font-size:12px;color:rgba(240,236,227,.65);line-height:1.8}
+.es-hl{color:#e8a840;font-weight:600}
+.es-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:500px){.es-grid{grid-template-columns:1fr}}
+.es-card{padding:12px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.es-card-head{font-family:var(--display);font-size:16px;letter-spacing:.04em;
+  color:#e8a840;margin-bottom:4px}
+.es-card-body{font-family:var(--mono);font-size:11px;color:rgba(240,236,227,.6);line-height:1.65}
 
-.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.btn{padding:8px 16px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text);background:var(--surface);cursor:pointer;transition:all .12s;font-family:var(--font)}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.primary:hover{background:#1a5cb0}
-.btn.danger{border-color:#e8c5c5;color:#c0392b}
-.btn:hover{border-color:var(--text)}
+/* PRESET BAR */
+.preset-bar{padding:12px 24px;background:var(--paper);border-bottom:1px solid var(--rule);
+  display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pb-lbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink);opacity:.4;margin-right:4px;flex-shrink:0}
+.p-btn{padding:6px 13px;border:1.5px solid var(--rule);background:transparent;
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink);opacity:.6;
+  cursor:pointer;transition:all .12s;-webkit-tap-highlight-color:transparent}
+.p-btn:hover{opacity:1;border-color:var(--ink)}
 
-/* Results */
-.results{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
-@media(max-width:540px){.results{grid-template-columns:1fr}}
-.result-card{background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:20px}
-.result-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
-.result-val{font-family:var(--mono);font-size:32px;font-weight:600;color:var(--text);line-height:1}
-.result-val.mean{color:var(--blue)}
-.result-val.med{color:var(--accent)}
-.result-sub{font-size:12.5px;color:var(--text3);margin-top:6px;font-family:var(--mono)}
+/* TABLE CONTROLS */
+.tbl-controls{padding:12px 24px;background:var(--sand);border-bottom:1px solid var(--rule);
+  display:flex;gap:8px;flex-wrap:wrap}
+.t-btn{padding:7px 14px;border:1.5px solid var(--rule);background:var(--paper);
+  font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--ink);opacity:.6;cursor:pointer;transition:all .12s}
+.t-btn:hover{opacity:1;border-color:var(--ink)}
+.t-btn.danger{color:var(--red);border-color:#e0b0a8}
+.t-btn.danger:hover{background:var(--red);color:#fff;border-color:var(--red)}
 
-/* Step workings */
-.working{background:#fafaf8;border:1.5px solid var(--border);border-radius:10px;padding:18px 20px;font-size:13.5px;color:var(--text2);line-height:1.7;margin-top:4px}
-.working .step{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-.working .step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-.working .eq{font-family:var(--mono);color:var(--text);display:block;margin:3px 0;font-size:13px}
-.working strong{color:var(--text)}
+/* TABLE */
+.table-section{padding:20px 24px;border-bottom:1px solid var(--rule);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:480px}
+thead th{padding:9px 12px;border-bottom:2px solid var(--ink);font-family:var(--mono);
+  font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);opacity:.4;text-align:right;white-space:nowrap}
+thead th:first-child{text-align:left}
+tbody td{padding:7px 12px;border-bottom:1px solid var(--rule);font-family:var(--mono);
+  font-size:13px;text-align:right;color:var(--ink)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.median-row td{background:rgba(184,48,32,.06)}
+tfoot td{padding:9px 12px;border-top:2px solid var(--ink);font-family:var(--mono);
+  font-size:13px;font-weight:700;text-align:right;color:var(--ink)}
+tfoot td:first-child{text-align:left}
+input[type=number]{padding:5px 8px;border:1.5px solid var(--rule);background:var(--paper);
+  font-family:var(--mono);font-size:13px;color:var(--ink);outline:none;
+  text-align:center;width:80px;transition:border .12s;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+input[type=number]:focus{border-color:var(--blue)}
+.td-comp{color:var(--blue);font-weight:600}
+.td-cum{color:var(--green);font-weight:600}
+.td-med-badge{font-family:var(--body);font-size:10px;font-weight:700;padding:2px 7px;
+  background:rgba(184,48,32,.12);color:var(--red);margin-left:6px;
+  letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+.remove-btn{padding:3px 8px;border:1px solid #e0b0a8;background:transparent;
+  font-family:var(--mono);font-size:10px;color:var(--red);cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.remove-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
 
-/* Dot plot mini */
-canvas.dotplot{display:block;width:100%;height:80px;border-radius:6px;background:#fafaf8;margin-top:12px}
+/* RESULTS */
+.results-section{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+@media(max-width:480px){.results-section{grid-template-columns:1fr}}
+.res-cell{padding:18px 24px;border-right:1px solid var(--rule)}
+.res-cell:last-child{border-right:none}
+.rc-lbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink);opacity:.4;margin-bottom:5px}
+.rc-big{font-family:var(--display);font-size:clamp(32px,5vw,52px);line-height:1;letter-spacing:.02em}
+.rc-big.blue{color:var(--blue)}
+.rc-big.red{color:var(--red)}
+.rc-sub{font-family:var(--mono);font-size:11px;color:var(--ink);opacity:.4;margin-top:3px}
+
+/* WORKING */
+.working-section{padding:18px 24px;background:var(--ink);border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:12px;color:#f0ece3;line-height:1.9}
+.ws-step{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ws-step:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.ws-head{font-family:var(--display);font-size:18px;letter-spacing:.04em;color:#e8a840;margin-bottom:4px}
+.ws-hl{color:#6ec891;font-weight:600}
+.ws-blue{color:#6ba3d6}
+
+/* DOT PLOT */
+.dotplot-section{padding:16px 24px;border-bottom:1px solid var(--rule);background:var(--sand)}
+.dp-head{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink);opacity:.4;margin-bottom:10px}
+canvas#dotplot{display:block;width:100%}
+
+/* INSIGHT */
+.insight-row{padding:16px 24px;display:grid;grid-template-columns:3px 1fr;gap:14px}
+.ins-bar{background:var(--amber)}
+.ins-text{font-size:13.5px;line-height:1.75;color:var(--ink);opacity:.7}
+.ins-text strong{opacity:1}
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="label">Chapter 5 · Tales by Dots and Lines</div>
-  <div class="title">Mean and Median from Frequency Tables</div>
-  <div class="subtitle">When data is given as a frequency table, you cannot simply average the values — the frequencies must be accounted for. Enter or edit the table below and see each step of the calculation.</div>
 
-  <div class="card">
-    <div class="card-title">Data</div>
-    <div class="preset-row">
-      <span style="font-size:12px;color:var(--text3);align-self:center;margin-right:2px">Presets:</span>
-      <button class="preset-btn" id="p1">Family size (textbook)</button>
-      <button class="preset-btn" id="p2">Cycle rides (textbook)</button>
-      <button class="preset-btn" id="p3">Dart throws (textbook)</button>
-    </div>
+<div class="masthead">
+  <div class="m-tag">Ch. 12 · Data Handling</div>
+  <div class="m-title">Frequency Table</div>
+  <div class="m-right">Grade 8 · Oxford / Bhanzu</div>
+</div>
 
-    <div class="btn-row">
-      <button class="btn" id="addRowBtn">+ Add row</button>
-      <button class="btn danger" id="clearBtn">Clear all</button>
-    </div>
-
-    <div style="overflow-x:auto">
-      <table class="freq-table" id="freqTable">
-        <thead>
-          <tr>
-            <th>Value (x)</th>
-            <th>Frequency (f)</th>
-            <th>f × x</th>
-            <th>Cumulative freq.</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-        <tfoot id="tableFoot"></tfoot>
-      </table>
-    </div>
+<div class="explain-strip">
+  <div class="es-head">Why frequency tables need special treatment</div>
+  <div class="es-body">
+    Raw data: 3, 3, 4, 4, 4, 4, 5 → you might just average these 7 numbers.<br>
+    But when data is already grouped as a table, <span class="es-hl">each value x appears f times</span>, so we must compute <span class="es-hl">f × x</span> before summing.
   </div>
-
-  <div class="results" id="results" style="display:none">
-    <div class="result-card">
-      <div class="result-label">Mean</div>
-      <div class="result-val mean" id="meanVal">—</div>
-      <div class="result-sub" id="meanSub"></div>
+  <div class="es-grid">
+    <div class="es-card">
+      <div class="es-card-head">Mean</div>
+      <div class="es-card-body">Mean = Σ(f·x) ÷ Σf<br>Sum all (frequency × value) products, divide by total frequency. You cannot just average the x-column — that ignores how many times each value occurs.</div>
     </div>
-    <div class="result-card">
-      <div class="result-label">Median</div>
-      <div class="result-val med" id="medVal">—</div>
-      <div class="result-sub" id="medSub"></div>
+    <div class="es-card">
+      <div class="es-card-head">Median</div>
+      <div class="es-card-body">Find the middle position = (n+1)/2. Build cumulative frequencies row by row. The first row where cumulative freq ≥ middle position contains the median value.</div>
     </div>
-  </div>
-
-  <div class="card" id="workingCard" style="display:none">
-    <div class="card-title">Step-by-step working</div>
-    <div class="working" id="working"></div>
-    <canvas class="dotplot" id="dotplot"></canvas>
   </div>
 </div>
 
+<div class="preset-bar">
+  <span class="pb-lbl">Preset</span>
+  <button class="p-btn" id="p1">Family size</button>
+  <button class="p-btn" id="p2">Cycle rides</button>
+  <button class="p-btn" id="p3">Dart throws</button>
+</div>
+
+<div class="tbl-controls">
+  <button class="t-btn" id="add-row">+ Add row</button>
+  <button class="t-btn danger" id="clear-all">Clear all</button>
+</div>
+
+<div class="table-section">
+  <table id="main-table">
+    <thead>
+      <tr>
+        <th style="text-align:left">Value (x)</th>
+        <th>Frequency (f)</th>
+        <th>f × x</th>
+        <th>Cumulative f</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tbl-body"></tbody>
+    <tfoot id="tbl-foot"></tfoot>
+  </table>
+</div>
+
+<div class="results-section" id="results-section" style="display:none">
+  <div class="res-cell">
+    <div class="rc-lbl">Mean</div>
+    <div class="rc-big blue" id="mean-val">—</div>
+    <div class="rc-sub" id="mean-sub"></div>
+  </div>
+  <div class="res-cell">
+    <div class="rc-lbl">Median</div>
+    <div class="rc-big red" id="med-val">—</div>
+    <div class="rc-sub" id="med-sub"></div>
+  </div>
+</div>
+
+<div class="working-section" id="working-section" style="display:none"></div>
+
+<div class="dotplot-section" id="dotplot-section" style="display:none">
+  <div class="dp-head">Dot plot — each dot = one data point</div>
+  <canvas id="dotplot" height="100"></canvas>
+</div>
+
+<div class="insight-row">
+  <div class="ins-bar"></div>
+  <p class="ins-text">The <strong>mean</strong> uses every value and is affected by extreme values. The <strong>median</strong> only cares about the middle position — it is resistant to outliers. When these two differ significantly, the data is <strong>skewed</strong>.</p>
+</div>
+
 <script>
-const PRESETS = {
-  p1: {
-    label:'Family size (Grade 8 class)',
-    rows:[{x:3,f:3},{x:4,f:11},{x:5,f:9},{x:6,f:7},{x:7,f:3},{x:8,f:1},{x:9,f:1},{x:10,f:1}]
-  },
-  p2: {
-    label:'Cycle rides per week',
-    rows:[{x:0,f:2},{x:1,f:4},{x:2,f:4},{x:3,f:5},{x:4,f:3},{x:5,f:2},{x:6,f:1},{x:7,f:1}]
-  },
-  p3: {
-    label:'Dart throws to hit bull\'s eye',
-    rows:[{x:1,f:1},{x:4,f:1},{x:5,f:4},{x:6,f:9},{x:7,f:12},{x:8,f:15},{x:9,f:10},{x:10,f:10}]
-  }
+const PRESETS={
+  p1:{rows:[{x:3,f:3},{x:4,f:11},{x:5,f:9},{x:6,f:7},{x:7,f:3},{x:8,f:1},{x:9,f:1},{x:10,f:1}]},
+  p2:{rows:[{x:0,f:2},{x:1,f:4},{x:2,f:4},{x:3,f:5},{x:4,f:3},{x:5,f:2},{x:6,f:1},{x:7,f:1}]},
+  p3:{rows:[{x:1,f:1},{x:4,f:1},{x:5,f:4},{x:6,f:9},{x:7,f:12},{x:8,f:15},{x:9,f:10},{x:10,f:10}]},
 };
 
-let rows = [{x:'',f:''},{x:'',f:''}];
+let rows=[{x:'',f:''},{x:'',f:''}];
 
-function computeAll(){
-  const valid=rows.filter(r=>r.x!==''&&r.f!==''&&!isNaN(r.x)&&!isNaN(r.f)&&parseInt(r.f)>=0);
-  if(!valid.length) return null;
-  const sorted=[...valid].sort((a,b)=>parseFloat(a.x)-parseFloat(b.x));
-  const totalF=sorted.reduce((s,r)=>s+parseInt(r.f),0);
-  const sumFX=sorted.reduce((s,r)=>s+parseFloat(r.x)*parseInt(r.f),0);
+function fmt(n){return n===Math.floor(n)?n.toString():(Math.round(n*1000)/1000).toString();}
+
+function compute(){
+  const valid=rows.filter(r=>r.x!==''&&r.f!==''&&!isNaN(+r.x)&&!isNaN(+r.f)&&+r.f>=0);
+  if(valid.length<2) return null;
+  const sorted=[...valid].sort((a,b)=>+a.x-+b.x);
+  const totalF=sorted.reduce((s,r)=>s+Math.round(+r.f),0);
+  const sumFX=sorted.reduce((s,r)=>s+parseFloat(r.x)*Math.round(+r.f),0);
   const mean=totalF>0?sumFX/totalF:null;
-
-  // Cumulative freq and median
-  let cumulative=0;
-  let medianVal=null;
-  let medianRow=-1;
+  let cum=0,medianVal=null,medianRow=-1;
   const cumArr=[];
+  const mid=totalF%2===1?(totalF+1)/2:totalF/2;
   sorted.forEach((r,i)=>{
-    const prev=cumulative;
-    cumulative+=parseInt(r.f);
-    cumArr.push(cumulative);
-    const mid=(totalF+1)/2;
-    if(medianVal===null && cumulative>=mid){
-      if(totalF%2===1){
-        medianVal=parseFloat(r.x);
-        medianRow=i;
-      } else {
-        // even: find the two middle positions
-        const pos1=totalF/2, pos2=pos1+1;
-        if(cumulative>=pos1 && medianRow===-1){ medianRow=i; }
-        if(cumulative>=pos1 && cumulative>=pos2){
-          // both in same group
-          medianVal=parseFloat(r.x);
-          medianRow=i;
-        } else if(cumulative>=pos1){
-          // pos1 here, pos2 in next
-          const v1=parseFloat(r.x);
-          const v2=parseFloat(sorted[i+1]?.x??r.x);
-          medianVal=(v1+v2)/2;
-          medianRow=i;
+    cum+=Math.round(+r.f);cumArr.push(cum);
+    if(medianVal===null&&cum>=mid){
+      if(totalF%2===1){medianVal=+r.x;medianRow=i;}
+      else{
+        if(cum>=totalF/2&&cum>=totalF/2+1){medianVal=+r.x;medianRow=i;}
+        else if(cum>=totalF/2){
+          const v2=sorted[i+1]?+(sorted[i+1].x):+r.x;
+          medianVal=(+r.x+v2)/2;medianRow=i;
         }
       }
     }
   });
-
-  return {sorted, totalF, sumFX, mean, medianVal, medianRow, cumArr};
+  return{sorted,totalF,sumFX,mean,medianVal,medianRow,cumArr};
 }
 
 function render(){
-  const tbody=document.getElementById('tableBody');
-  const tfoot=document.getElementById('tableFoot');
-  const res=computeAll();
+  const res=compute();
+  const tbody=document.getElementById('tbl-body');
+  const tfoot=document.getElementById('tbl-foot');
+  tbody.innerHTML='';tfoot.innerHTML='';
 
-  tbody.innerHTML='';
-  rows.forEach((row,i)=>{
-    const fx=(row.x!==''&&row.f!==''&&!isNaN(row.x)&&!isNaN(row.f))?(parseFloat(row.x)*parseInt(row.f)):'';
-    // cumulative only on sorted valid rows — skip for input rows
-    const tr=document.createElement('tr');
-    tr.innerHTML=`
-      <td><input type="number" value="${row.x}" placeholder="value" data-i="${i}" data-field="x"></td>
-      <td><input type="number" value="${row.f}" placeholder="freq" min="0" data-i="${i}" data-field="f"></td>
-      <td class="computed">${fx!==''?fx:''}</td>
-      <td class="cum"></td>
-      <td><button class="btn danger" style="padding:4px 10px;font-size:12px" data-del="${i}">Remove</button></td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  // If valid, fill in cumulative and highlight median
   if(res){
-    const sortedIdxMap={};
-    res.sorted.forEach((r,si)=>sortedIdxMap[si]=r);
-    // Re-draw with computed values in correct sorted order
-    tbody.innerHTML='';
     res.sorted.forEach((r,si)=>{
-      const fx=parseFloat(r.x)*parseInt(r.f);
-      const cum=res.cumArr[si];
-      const isMedRow=si===res.medianRow;
+      const fx=parseFloat(r.x)*Math.round(+r.f);
+      const isMed=si===res.medianRow;
       const tr=document.createElement('tr');
-      if(isMedRow) tr.className='median-row';
+      if(isMed) tr.className='median-row';
       tr.innerHTML=`
-        <td style="font-family:var(--mono);font-size:14px">${r.x}</td>
-        <td style="font-family:var(--mono);font-size:14px">${r.f}</td>
-        <td class="computed">${fx}</td>
-        <td class="cum">${cum}${isMedRow?'<span class="badge median-badge">median here</span>':''}</td>
-        <td></td>
-      `;
+        <td style="text-align:left;font-weight:600">${r.x}</td>
+        <td>${r.f}</td>
+        <td class="td-comp">${fx}</td>
+        <td class="td-cum">${res.cumArr[si]}${isMed?'<span class="td-med-badge">median</span>':''}</td>
+        <td></td>`;
       tbody.appendChild(tr);
     });
+    tfoot.innerHTML=`<tr>
+      <td style="text-align:left">Total</td>
+      <td>${res.totalF}</td>
+      <td class="td-comp">${res.sumFX}</td>
+      <td></td><td></td></tr>`;
+    document.getElementById('results-section').style.display='grid';
+    document.getElementById('mean-val').textContent=res.mean!==null?fmt(res.mean):'—';
+    document.getElementById('mean-sub').textContent=`${res.sumFX} ÷ ${res.totalF}`;
+    document.getElementById('med-val').textContent=res.medianVal!==null?fmt(res.medianVal):'—';
+    const pos=res.totalF%2===1?`position ${Math.ceil(res.totalF/2)} of ${res.totalF}`:`avg of positions ${res.totalF/2} & ${res.totalF/2+1}`;
+    document.getElementById('med-sub').textContent=pos;
 
-    // Totals
-    tfoot.innerHTML=`<tr style="font-weight:600;background:var(--surface2)">
-      <td style="padding:10px 14px;border-top:2px solid var(--border)">Total</td>
-      <td style="font-family:var(--mono);padding:10px 14px;border-top:2px solid var(--border)">${res.totalF} <span class="badge total-badge">n</span></td>
-      <td style="font-family:var(--mono);padding:10px 14px;border-top:2px solid var(--border);color:var(--blue)">${res.sumFX}</td>
-      <td style="padding:10px 14px;border-top:2px solid var(--border)"></td>
-      <td style="padding:10px 14px;border-top:2px solid var(--border)"></td>
-    </tr>`;
-
-    // Results
-    document.getElementById('results').style.display='grid';
-    document.getElementById('meanVal').textContent=res.mean!==null?(res.mean%1===0?res.mean:res.mean.toFixed(3)):'—';
-    document.getElementById('meanSub').textContent=`${res.sumFX} ÷ ${res.totalF}`;
-    document.getElementById('medVal').textContent=res.medianVal!==null?(res.medianVal%1===0?res.medianVal:res.medianVal.toFixed(1)):'—';
-    document.getElementById('medSub').textContent=res.totalF%2===1?`position ${Math.ceil(res.totalF/2)} of ${res.totalF}`:`avg of pos ${res.totalF/2} and ${res.totalF/2+1}`;
-
-    // Working
-    document.getElementById('workingCard').style.display='block';
-    const mid=res.totalF%2===1?`position ${Math.ceil(res.totalF/2)}`:`positions ${res.totalF/2} and ${res.totalF/2+1}`;
-    document.getElementById('working').innerHTML=`
-      <div class="step"><strong>Finding the mean</strong>
-        <span class="eq">Sum of all values = (${res.sorted.map(r=>`${r.x}×${r.f}`).join(' + ')}) = ${res.sumFX}</span>
-        <span class="eq">Total frequency = ${res.totalF}</span>
-        <span class="eq">Mean = ${res.sumFX} ÷ ${res.totalF} = ${res.mean!==null?(res.mean%1===0?res.mean:res.mean.toFixed(4)):'—'}</span>
+    const wEl=document.getElementById('working-section');
+    wEl.style.display='block';
+    const eqParts=res.sorted.map(r=>`${r.x}×${r.f}`).join(' + ');
+    const midPos=res.totalF%2===1?`position ${Math.ceil(res.totalF/2)}`:`positions ${res.totalF/2} and ${res.totalF/2+1}`;
+    wEl.innerHTML=`
+      <div class="ws-step">
+        <div class="ws-head">Finding the Mean</div>
+        Σ(f·x) = ${eqParts} = <span class="ws-hl">${res.sumFX}</span>\n
+        Σf = <span class="ws-blue">${res.totalF}</span>\n
+        Mean = ${res.sumFX} ÷ ${res.totalF} = <span class="ws-hl">${res.mean!==null?fmt(res.mean):'—'}</span>
       </div>
-      <div class="step"><strong>Finding the median</strong>
-        <span class="eq">Total values n = ${res.totalF}</span>
-        <span class="eq">Median position = ${mid}</span>
-        We scan cumulative frequencies from the smallest value until we reach position ${res.totalF%2===1?Math.ceil(res.totalF/2):`${res.totalF/2}`}. The row highlighted in red is where the median falls.
-        <span class="eq">Median = ${res.medianVal!==null?(res.medianVal%1===0?res.medianVal:res.medianVal.toFixed(1)):'—'}</span>
+      <div class="ws-step">
+        <div class="ws-head">Finding the Median</div>
+        n = ${res.totalF}  →  median at ${midPos}\n
+        Scan cumulative frequencies until we reach the median position.\n
+        The highlighted row is where it falls → Median = <span class="ws-hl">${res.medianVal!==null?fmt(res.medianVal):'—'}</span>
       </div>`;
 
+    document.getElementById('dotplot-section').style.display='block';
     drawDotPlot(res);
   } else {
-    // Input mode — show editable rows
-    document.getElementById('results').style.display='none';
-    document.getElementById('workingCard').style.display='none';
-    tfoot.innerHTML='';
-    // Rebuild editable tbody
-    tbody.innerHTML='';
+    // Editable input mode
+    document.getElementById('results-section').style.display='none';
+    document.getElementById('working-section').style.display='none';
+    document.getElementById('dotplot-section').style.display='none';
     rows.forEach((row,i)=>{
-      const fx=(row.x!==''&&row.f!==''&&!isNaN(row.x)&&!isNaN(row.f))?(parseFloat(row.x)*parseInt(row.f)):'';
       const tr=document.createElement('tr');
       tr.innerHTML=`
-        <td><input type="number" value="${row.x}" placeholder="value" data-i="${i}" data-field="x"></td>
-        <td><input type="number" value="${row.f}" placeholder="freq" min="0" data-i="${i}" data-field="f"></td>
-        <td class="computed">${fx!==''?fx:''}</td>
-        <td class="cum"></td>
-        <td><button class="btn danger" style="padding:4px 10px;font-size:12px" data-del="${i}">Remove</button></td>
-      `;
+        <td style="text-align:left"><input type="number" value="${row.x}" placeholder="value" data-i="${i}" data-f="x"></td>
+        <td><input type="number" value="${row.f}" placeholder="freq" min="0" data-i="${i}" data-f="f"></td>
+        <td class="td-comp"></td>
+        <td class="td-cum"></td>
+        <td><button class="remove-btn" data-del="${i}">✕</button></td>`;
       tbody.appendChild(tr);
     });
+    tbody.querySelectorAll('input').forEach(inp=>{
+      inp.addEventListener('input',()=>{
+        const i=+inp.dataset.i,field=inp.dataset.f;
+        rows[i][field]=inp.value===''?'':+inp.value;
+        render();
+      });
+    });
+    tbody.querySelectorAll('.remove-btn').forEach(b=>{
+      b.addEventListener('pointerdown',e=>{
+        e.preventDefault();rows.splice(+b.dataset.del,1);render();
+      });
+    });
   }
-
-  // Event delegation
-  tbody.querySelectorAll('input').forEach(inp=>{
-    inp.oninput=()=>{
-      const i=parseInt(inp.dataset.i);
-      const field=inp.dataset.field;
-      rows[i][field]=inp.value===''?'':parseFloat(inp.value);
-      render();
-    };
-  });
-  tbody.querySelectorAll('[data-del]').forEach(btn=>{
-    btn.onclick=()=>{
-      const i=parseInt(btn.dataset.del);
-      rows.splice(i,1);
-      render();
-    };
-  });
 }
 
 function drawDotPlot(res){
   const cvs=document.getElementById('dotplot');
-  const PR=window.devicePixelRatio||1;
-  const W=cvs.parentElement.clientWidth-2;
-  cvs.width=W*PR; cvs.height=80*PR;
-  cvs.style.width=W+'px'; cvs.style.height='80px';
-  const ctx=cvs.getContext('2d');
-  ctx.scale(PR,PR);
-  ctx.fillStyle='#fafaf8';
-  ctx.fillRect(0,0,W,80);
+  const PR=Math.min(window.devicePixelRatio||1,2);
+  const W=cvs.parentElement.clientWidth-48;
+  const H=100;
+  cvs.width=W*PR;cvs.height=H*PR;cvs.style.width=W+'px';cvs.style.height=H+'px';
+  const ctx=cvs.getContext('2d');ctx.scale(PR,PR);
+  ctx.fillStyle='#e8e4db';ctx.fillRect(0,0,W,H);
 
-  if(!res||!res.sorted.length) return;
   const vals=res.sorted;
-  const minV=parseFloat(vals[0].x), maxV=parseFloat(vals[vals.length-1].x);
+  const minV=+vals[0].x,maxV=+vals[vals.length-1].x;
   const range=maxV-minV||1;
-  const PAD=30;
-  const axY=65;
-  const R=6;
+  const PAD=32,axY=H-22,R=6;
+  const vx=v=>PAD+((v-minV)/range)*(W-PAD*2);
 
-  function vx(v){ return PAD+((v-minV)/range)*(W-PAD*2); }
-
-  ctx.beginPath(); ctx.strokeStyle='#c0bab2'; ctx.lineWidth=1.5;
-  ctx.moveTo(PAD,axY); ctx.lineTo(W-PAD,axY); ctx.stroke();
-
+  ctx.beginPath();ctx.strokeStyle='#b8b2a7';ctx.lineWidth=1.5;
+  ctx.moveTo(PAD,axY);ctx.lineTo(W-PAD,axY);ctx.stroke();
   vals.forEach(r=>{
-    const x=vx(parseFloat(r.x));
-    ctx.fillStyle='#9a958e'; ctx.font='10px DM Sans, sans-serif'; ctx.textAlign='center';
-    ctx.fillText(r.x,x,axY+14);
-    for(let i=0;i<parseInt(r.f);i++){
-      const cy=axY-R-i*(R*2+1)-4;
-      ctx.beginPath();
-      ctx.fillStyle='#2c7be5';
-      ctx.arc(x,cy,R,0,Math.PI*2);
-      ctx.fill();
+    const x=vx(+r.x);
+    ctx.fillStyle='#9a958e';ctx.font='10px DM Mono';ctx.textAlign='center';
+    ctx.fillText(r.x,x,H-6);
+    for(let i=0;i<Math.min(Math.round(+r.f),15);i++){
+      ctx.beginPath();ctx.fillStyle='#1650a8cc';
+      ctx.arc(x,axY-R-i*(R*2+1)-4,R,0,Math.PI*2);ctx.fill();
     }
   });
-
-  // Mean line
   if(res.mean!==null){
     const mx=vx(res.mean);
-    ctx.beginPath(); ctx.strokeStyle='#2c7be5'; ctx.lineWidth=1.5; ctx.setLineDash([4,3]);
-    ctx.moveTo(mx,4); ctx.lineTo(mx,axY); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle='#2c7be5'; ctx.font='bold 9px DM Sans'; ctx.textAlign='center';
-    ctx.fillText('mean',mx,12);
+    ctx.strokeStyle='#1650a8';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);
+    ctx.beginPath();ctx.moveTo(mx,4);ctx.lineTo(mx,axY);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#1650a8';ctx.font='bold 9px DM Mono';ctx.textAlign='center';
+    ctx.fillText('mean',mx,14);
   }
-  // Median
   if(res.medianVal!==null){
-    const medx=vx(res.medianVal);
-    ctx.beginPath(); ctx.strokeStyle='#c0392b'; ctx.lineWidth=1.5; ctx.setLineDash([3,3]);
-    ctx.moveTo(medx+6,4); ctx.lineTo(medx+6,axY); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle='#c0392b'; ctx.font='bold 9px DM Sans'; ctx.textAlign='center';
-    ctx.fillText('median',medx+6,22);
+    const mx=vx(res.medianVal)+8;
+    ctx.strokeStyle='#b83020';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(mx,4);ctx.lineTo(mx,axY);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#b83020';ctx.font='bold 9px DM Mono';ctx.textAlign='center';
+    ctx.fillText('median',mx,25);
   }
 }
 
-document.getElementById('addRowBtn').onclick=()=>{
-  rows.push({x:'',f:''});
-  render();
-};
-document.getElementById('clearBtn').onclick=()=>{
-  rows=[{x:'',f:''},{x:'',f:''}];
-  render();
-};
-
+document.getElementById('add-row').addEventListener('click',()=>{rows.push({x:'',f:''});render();});
+document.getElementById('clear-all').addEventListener('click',()=>{rows=[{x:'',f:''},{x:'',f:''}];render();});
 ['p1','p2','p3'].forEach(id=>{
-  document.getElementById(id).onclick=()=>{
-    const pr=PRESETS[id];
-    rows=pr.rows.map(r=>({x:r.x,f:r.f}));
-    render();
-  };
+  document.getElementById(id).addEventListener('click',()=>{
+    rows=PRESETS[id].rows.map(r=>({x:r.x,f:r.f}));render();
+  });
 });
-
-window.addEventListener('resize', ()=>{ const r=computeAll(); if(r) drawDotPlot(r); });
+window.addEventListener('resize',()=>{const r=compute();if(r)drawDotPlot(r);});
 render();
 </script>
 </body>
